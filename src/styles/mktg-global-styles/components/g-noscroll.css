@@ -1,0 +1,8 @@
+/* Utility class that stops body scroll */
+/* Used by:
+    - hashicorp-www-next Nav
+    - consent-manager
+*/
+.g-noscroll {
+  overflow: hidden;
+}
