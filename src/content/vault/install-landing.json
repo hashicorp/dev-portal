@@ -18,9 +18,8 @@
 	"featuredTutorialsSlugs": [
 		"vault/why-use-vault",
 		"vault/learn-ui",
-		"vault/production-hardening",
-		"vault/raft-reference-architecture",
-		"vault/raft-deployment-guide"
+		"vault/learn-terraform",
+		"vault/database-secrets"
 	],
 	"sidecarMarketingCard": {
 		"title": "About Vault",
