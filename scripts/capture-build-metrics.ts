@@ -5,7 +5,6 @@
 
 import path from 'path'
 import fs from 'fs'
-import { client, v1 } from '@datadog/datadog-api-client'
 import { emitOtelSpan } from './emit-otel-span'
 
 const TRACE_FILE_PATH = './.next/trace'
@@ -34,43 +33,6 @@ async function readNextTrace(cwd: string) {
 
 	// Parse the arrays from the trace and flatten the full array, giving us a flat list of events
 	return parts.map((part) => JSON.parse(part)).flat()
-}
-
-/**
- * Submit build metrics to Datadog
- */
-const submitDatadogMetrics = async (metrics: BuildEvent[]) => {
-	const configuration = client.createConfiguration()
-	const api = new v1.MetricsApi(configuration)
-
-	// Send metrics to Datadog API
-	await api.submitMetrics({
-		body: {
-			// Convert the build events into a format Datadog understands
-			series: metrics.map(({ timestamp, tags, ...event }) => {
-				return {
-					host: '',
-					metric: `build.${event.name}`,
-					points: [
-						[
-							timestamp ?? Math.round(Date.now() / 1e3),
-							Math.round(event.duration / 1e3),
-						],
-					],
-					tags: tags.map(([key, value]) => {
-						return `${key}:${value}`
-					}),
-					type: 'gauge',
-				}
-			}),
-		},
-	})
-	const tags = metrics[0].tags.map(([key, value]) => {
-		return `${key}:${value}`
-	})
-	console.log(
-		`〽️ Submitted build metrics to Datadog:\n${JSON.stringify(tags, null, 2)}`,
-	)
 }
 
 /**
@@ -154,8 +116,7 @@ async function main() {
 			})
 
 		const results = await Promise.allSettled([
-			submitDatadogMetrics(filteredEvents),
-			submitInstanaMetrics(filteredEvents),
+			submitInstanaMetrics(filteredEvents)
 		])
 
 		const failedSubmissions = results

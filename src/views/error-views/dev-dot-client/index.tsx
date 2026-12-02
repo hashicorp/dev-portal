@@ -4,7 +4,6 @@
  */
 
 import Head from 'next/head'
-import { DatadogHeadTag, DatadogScriptTag } from 'lib/datadog'
 import { InstanaHeadTag, InstanaScriptTag } from 'lib/instana'
 import { useEffect } from 'react'
 import {
@@ -19,16 +18,6 @@ import {
  */
 export function DevDotClient({ error }: { error: Error }) {
 	useEffect(() => {
-		/**
-		 * Note: window.DD_RUM is expected to be initialized by lib/datadog,
-		 * via layouts/core-dev-dot.
-		 */
-		if (typeof window.DD_RUM !== 'undefined') {
-			window.DD_RUM.onReady(function () {
-				window.DD_RUM.addError(error)
-			})
-		}
-
 		if (typeof window.ineum === 'function') {
 			window.ineum('reportEvent', 'ErrorBoundary', {
 				message: error.message,
@@ -40,7 +29,6 @@ export function DevDotClient({ error }: { error: Error }) {
 	return (
 		<>
 			<Head>
-				<DatadogHeadTag />
 				<InstanaHeadTag />
 			</Head>
 			<ErrorViewContainer>
@@ -51,7 +39,6 @@ export function DevDotClient({ error }: { error: Error }) {
 					reload the page, or check back later.
 				</ErrorViewParagraph>
 			</ErrorViewContainer>
-			<DatadogScriptTag />
 			<InstanaScriptTag />
 		</>
 	)

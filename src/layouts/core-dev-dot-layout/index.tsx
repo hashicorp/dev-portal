@@ -5,7 +5,6 @@
 
 import Head from 'next/head'
 import { ThemeProvider } from 'next-themes'
-import { DatadogHeadTag, DatadogScriptTag } from 'lib/datadog'
 import { InstanaHeadTag, InstanaScriptTag } from 'lib/instana'
 import { MobileMenuProvider, MobileSubMenuProvider } from 'contexts'
 import TabProvider from 'components/tabs/provider'
@@ -18,11 +17,9 @@ const CoreDevDotLayout = ({ children }: CoreDevDotLayoutProps) => {
 			<MobileSubMenuProvider>
 				<TabProvider>
 					<Head>
-						<DatadogHeadTag />
 						<InstanaHeadTag />
 					</Head>
 					<div className={s.root}>{children}</div>
-					<DatadogScriptTag />
 					<InstanaScriptTag />
 				</TabProvider>
 			</MobileSubMenuProvider>
