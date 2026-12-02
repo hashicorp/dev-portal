@@ -266,6 +266,7 @@ export enum CollectionCategoryOption {
 	integrations = 'Integrations',
 	kubernetes = 'Kubernetes',
 	operations = 'Operations',
+	community = 'Community Edition',
 }
 
 export type CollectionLevelOption =
