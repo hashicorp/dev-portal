@@ -15,10 +15,10 @@
 		}
 	},
 	"announcement": {
-		"header": "New! IBM Certified Bob Developer exam",
-		"text": "The IBM Bob Developer - Associate exam is now available for registration.",
-		"cta": "Learn more",
-		"ctaLink": "https://www.ibm.com/training/certification/ibm-certified-bob-v2-developer-associate-C9010800"
+		"header": "Renew your Terraform Associate credential with Terraform Professional",
+		"text": "Is your active Terraform Associate credential expiring within 3 months and you want to take the Terraform Infrastructure Engineer exam? Contact certifications@hashicorp.com for a discount code.",
+		"cta": "Check your Associate expiration",
+		"ctaLink": "https://cp.certmetrics.com/hashicorp/en/credentials/status"
 	},
 	"certificationDetails": {
 		"product": "terraform",
