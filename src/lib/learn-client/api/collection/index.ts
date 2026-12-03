@@ -43,7 +43,7 @@ export async function getCollection(idOrSlug: identifier): Promise<Collection> {
 		return null
 	}
 
-	const error = toError(getCollectionRes)
+	const error = await toError(getCollectionRes)
 	throw error
 }
 
@@ -62,7 +62,7 @@ export async function getCollections(
 		return res.result.map(formatCollection)
 	}
 
-	const error = toError(getCollectionsRes)
+	const error = await toError(getCollectionsRes)
 	throw error
 }
 
@@ -162,6 +162,6 @@ export async function getCollectionsBySection(
 		return res.result.map(formatCollection)
 	}
 
-	const error = toError(getSectionCollections)
+	const error = await toError(getSectionCollections)
 	throw error
 }

@@ -48,6 +48,23 @@ export function destroy(path, token) {
 	})
 }
 
+/**
+ * Format learn-api request validation failures, which are returned as
+ * `{ errors: [{ msg, param, value, location }] }`.
+ */
+function formatValidationErrors(errors: unknown): string {
+	if (!Array.isArray(errors)) {
+		return ''
+	}
+	return errors
+		.map(({ msg, param, value }) => {
+			const prefix = param ? `${param}: ` : ''
+			const received = value !== undefined ? ` (received "${value}")` : ''
+			return `${prefix}${msg}${received}`
+		})
+		.join('; ')
+}
+
 export async function toError(errorResponse) {
 	let json
 	try {
@@ -56,9 +73,11 @@ export async function toError(errorResponse) {
 		// Do nothing if the response is not json
 	}
 
+	const detail = json?.error || formatValidationErrors(json?.errors)
+
 	return new Error(
 		`${errorResponse.status} ${errorResponse.statusText}${
-			json?.error ? ` - ${json.error}` : ''
-		}`
+			detail ? ` - ${detail}` : ''
+		}`,
 	)
 }
