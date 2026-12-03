@@ -60,6 +60,6 @@ export async function fetchAllCollectionsByProduct(
 		return res.result
 	}
 
-	const error = toError(getProductCollectionsRes)
+	const error = await toError(getProductCollectionsRes)
 	throw error
 }
