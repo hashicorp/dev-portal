@@ -24,6 +24,7 @@
 }
 
 .mobileMenuButton {
+	color: var(--mds-color-foreground-strong);
 	width: 100%;
 	display: flex;
 	justify-content: space-between;
@@ -46,7 +47,6 @@
 	top: 0;
 	left: 0;
 	background-color: var(--mds-color-surface-primary);
-
 }
 
 .hidden {
