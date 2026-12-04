@@ -15,8 +15,8 @@
 		}
 	},
 	"announcement": {
-		"header": "Renew your active Terraform Associate by passing the Terraform Professional",
-		"text": "Discounts available if you are eligible to renew your Associate in the next 3 months. Contact certifications@hashicorp.com ",
+		"header": "Discounted Professional exam for Terraform Associates!",
+		"text": "Renewing your Terraform Associate certification? For a limited time, Associates qualify for a discounted Professional exam. Contact certifications@hashicorp.com for more information.",
 		"cta": "View exam details",
 		"ctaLink": "/certifications/terraform-infrastructure-engineer-professional"
 	},
