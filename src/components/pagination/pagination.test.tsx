@@ -52,8 +52,8 @@ describe('Pagination', () => {
 		})
 	})
 
-	it('should match the snapshot', () => {
-		const { container } = render(
+	it('should render pagination info, navigation, and size selector', () => {
+		const { getByRole, getByText } = render(
 			<Pagination totalItems={103} pageSize={10}>
 				<Pagination.Info />
 				<Pagination.Nav />
@@ -61,83 +61,24 @@ describe('Pagination', () => {
 			</Pagination>
 		)
 
-		expect(container).toMatchInlineSnapshot(`
-			<div>
-			  <div
-			    class="_pagination_685252"
-			  >
-			    <div
-			      class="_info_685252"
-			    >
-			      1
-			       - 
-			      10
-			       of 103
-			    </div>
-			    <nav
-			      aria-label="Pagination navigation"
-			      class="_nav_685252"
-			    >
-			      <button
-			        aria-label="Previous"
-			        class="_arrow_685252 _control_685252 _prev_685252"
-			        disabled=""
-			      >
-			        <svg>
-			          IconChevronLeft16
-			        </svg>
-			        <span
-			          class="_label_685252"
-			        >
-			          Previous
-			        </span>
-			      </button>
-			      <button
-			        aria-label="Next"
-			        class="_arrow_685252 _control_685252 _next_685252"
-			      >
-			        <svg>
-			          IconChevronRight16
-			        </svg>
-			        <span
-			          class="_label_685252"
-			        >
-			          Next
-			        </span>
-			      </button>
-			    </nav>
-			    <div
-			      class="_size-selector_685252"
-			    >
-			      <label
-			        class="_label_685252"
-			      >
-			        Items per page
-			        <select
-			          class="_select_685252"
-			        >
-			          <option
-			            selected=""
-			            value="10"
-			          >
-			            10
-			          </option>
-			          <option
-			            value="30"
-			          >
-			            30
-			          </option>
-			          <option
-			            value="50"
-			          >
-			            50
-			          </option>
-			        </select>
-			      </label>
-			    </div>
-			  </div>
-			</div>
-		`)
+		expect(getByText('1 - 10 of 103')).toBeInTheDocument()
+		expect(
+			getByRole('navigation', { name: 'Pagination navigation' })
+		).toBeInTheDocument()
+
+		const prevButton = getByRole('button', { name: /Previous/i })
+		const nextButton = getByRole('button', { name: /Next/i })
+		expect(prevButton).toBeDisabled()
+		expect(nextButton).toBeEnabled()
+
+		const select = getByRole('combobox') as HTMLSelectElement
+		expect(select).toBeInTheDocument()
+		expect(select.value).toBe('10')
+		expect(Array.from(select.options).map((o) => o.value)).toEqual([
+			'10',
+			'30',
+			'50',
+		])
 	})
 
 	it('should render an active button', () => {

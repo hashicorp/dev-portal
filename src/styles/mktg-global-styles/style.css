@@ -1,0 +1,26 @@
+/* Customized version of normalize.css.
+We have a task to switch to a stable version of normalize:
+https://app.asana.com/0/1100423001970639/1160160189208209/f */
+@import "./_normalize.css";
+
+/* @font-face declarations */
+@import "./font.css";
+
+/* @custom-media declarations
+see: https://github.com/postcss/postcss-custom-media */
+@import "./custom-media.css";
+
+/* :root CSS custom properties */
+@import "./custom-properties/color.css";
+@import "./custom-properties/font.css";
+@import "./custom-properties/spacing.css";
+
+/* Minimal set of global changes to even out styling.
+Layers a few opinions on top of normalize.css */
+@import "./global.css";
+
+/* Global utility classes */
+@import "./components/g-type.css";
+@import "./components/g-grid.css";
+@import "./components/g-grid-container.css";
+@import "./components/g-noscroll.css";

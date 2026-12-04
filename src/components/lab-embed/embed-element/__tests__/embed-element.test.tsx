@@ -6,6 +6,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { render, screen, fireEvent, act } from '@testing-library/react'
 import EmbedElement from '../index'
+import s from '../embed-element.module.css'
 
 import { useInstruqtEmbed } from 'contexts/instruqt-lab'
 import { useRouter } from 'next/router'
@@ -227,7 +228,7 @@ describe('EmbedElement', () => {
 			const container = screen
 				.getByTitle('Instruqt Lab Environment: test-lab-id')
 				.closest('div')
-			expect(container).toHaveClass('_hide_995c4b')
+			expect(container).toHaveClass(s.hide)
 		})
 
 		it('shows Try Again button when error occurs', () => {
