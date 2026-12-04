@@ -15,9 +15,9 @@
 		}
 	},
 	"announcement": {
-		"header": "New! Terraform Professional certification exam",
-		"text": "The Terraform Infrastructure Engineer Professional exam is now available for registration.",
-		"cta": "Learn more",
+		"header": "Discounted Professional exam for Terraform Associates!",
+		"text": "Renewing your Terraform Associate certification? For a limited time, Associates qualify for a discounted Professional exam. Contact certifications@hashicorp.com for more information.",
+		"cta": "View exam details",
 		"ctaLink": "/certifications/terraform-infrastructure-engineer-professional"
 	},
 	"certificationDetails": {
